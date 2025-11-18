@@ -14,6 +14,7 @@ const categories = {
 };
 
 let deleteTransactionId = null;
+let editTransactionId = null;
 
 // Check authentication on page load
 async function checkAuth() {
@@ -26,12 +27,9 @@ async function checkAuth() {
       return;
     }
 
-    // Display user name
     document.getElementById(
       "userName"
     ).textContent = `Hello, ${data.user.fullname}`;
-
-    // Load dashboard data
     loadDashboard();
   } catch (error) {
     console.error("Auth check error:", error);
@@ -66,7 +64,6 @@ async function loadBalance() {
     console.error("Error loading balance:", error);
   }
 }
-
 // Load transactions
 async function loadTransactions() {
   try {
@@ -103,6 +100,10 @@ function displayTransactions(transactions) {
       const amountClass = transaction.type === "income" ? "income" : "expense";
       const amountPrefix = transaction.type === "income" ? "+" : "-";
       const amount = parseFloat(transaction.amount);
+      const transactionData = JSON.stringify(transaction).replace(
+        /"/g,
+        "&quot;"
+      );
 
       return `
             <div class="transaction-item">
@@ -123,9 +124,12 @@ function displayTransactions(transactions) {
                     <span class="transaction-amount ${amountClass}">${amountPrefix}$${amount.toFixed(
         2
       )}</span>
-                    <button class="btn-delete-transaction" onclick="showDeleteModal(${
-                      transaction.id
-                    })">Delete</button>
+                    <div class="transaction-actions">
+                        <button class="btn-edit-transaction" onclick='editTransaction(${transactionData})'>Edit</button>
+                        <button class="btn-delete-transaction" onclick="showDeleteModal(${
+                          transaction.id
+                        })">Delete</button>
+                    </div>
                 </div>
             </div>
         `;
@@ -169,12 +173,8 @@ document
       const data = await response.json();
 
       if (data.success) {
-        // Reset form
         document.getElementById("transactionForm").reset();
-
-        // Reload dashboard
         await loadDashboard();
-
         showToast("Transaction added successfully!", "success");
       } else {
         showToast(data.message || "Failed to add transaction", "error");
@@ -185,19 +185,88 @@ document
     }
   });
 
+// Edit transaction functionality
+function editTransaction(transaction) {
+  editTransactionId = transaction.id;
+
+  document.getElementById("editType").value = transaction.type;
+  document.getElementById("editAmount").value = parseFloat(transaction.amount);
+  document.getElementById("editDescription").value = transaction.description;
+
+  populateEditCategories(transaction.type);
+  document.getElementById("editCategory").value = transaction.category;
+
+  document.getElementById("editModal").classList.add("active");
+}
+
+function populateEditCategories(type) {
+  const categorySelect = document.getElementById("editCategory");
+  categorySelect.innerHTML = categories[type]
+    .map((cat) => `<option value="${cat}">${cat}</option>`)
+    .join("");
+}
+
+function hideEditModal() {
+  editTransactionId = null;
+  document.getElementById("editModal").classList.remove("active");
+  document.getElementById("editTransactionForm").reset();
+}
+
+document.getElementById("editType").addEventListener("change", (e) => {
+  populateEditCategories(e.target.value);
+});
+
+document.getElementById("cancelEdit").addEventListener("click", hideEditModal);
+
+document
+  .getElementById("editTransactionForm")
+  .addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    if (!editTransactionId) return;
+
+    const formData = {
+      type: document.getElementById("editType").value,
+      amount: parseFloat(document.getElementById("editAmount").value),
+      description: document.getElementById("editDescription").value.trim(),
+      category: document.getElementById("editCategory").value,
+    };
+
+    try {
+      const response = await fetch(`/api/transactions/${editTransactionId}`, {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await response.json();
+
+      if (data.success) {
+        hideEditModal();
+        await loadDashboard();
+        showToast("Transaction updated successfully!", "success");
+      } else {
+        showToast(data.message || "Failed to update transaction", "error");
+      }
+    } catch (error) {
+      console.error("Error updating transaction:", error);
+      showToast("An error occurred while updating transaction", "error");
+    }
+  });
+
 // Show delete modal
 function showDeleteModal(transactionId) {
   deleteTransactionId = transactionId;
   document.getElementById("deleteModal").classList.add("active");
 }
 
-// Hide delete modal
 function hideDeleteModal() {
   deleteTransactionId = null;
   document.getElementById("deleteModal").classList.remove("active");
 }
 
-// Confirm delete
 document.getElementById("confirmDelete").addEventListener("click", async () => {
   if (!deleteTransactionId) return;
 
@@ -221,7 +290,6 @@ document.getElementById("confirmDelete").addEventListener("click", async () => {
   }
 });
 
-// Cancel delete
 document
   .getElementById("cancelDelete")
   .addEventListener("click", hideDeleteModal);

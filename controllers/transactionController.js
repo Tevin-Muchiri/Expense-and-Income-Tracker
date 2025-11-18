@@ -82,6 +82,67 @@ exports.createTransaction = async (req, res) => {
   }
 };
 
+// Update transaction
+exports.updateTransaction = async (req, res) => {
+  try {
+    const userId = req.session.userId;
+    const transactionId = req.params.id;
+    const { type, amount, description, category } = req.body;
+
+    // Validate input
+    if (!type || !amount || !description || !category) {
+      return res.status(400).json({
+        success: false,
+        message: "All fields are required",
+      });
+    }
+
+    if (amount <= 0) {
+      return res.status(400).json({
+        success: false,
+        message: "Amount must be greater than 0",
+      });
+    }
+
+    if (type !== "income" && type !== "expense") {
+      return res.status(400).json({
+        success: false,
+        message: "Type must be either income or expense",
+      });
+    }
+
+    // Check if transaction belongs to user
+    const [transactions] = await db.query(
+      "SELECT id FROM transactions WHERE id = ? AND user_id = ?",
+      [transactionId, userId]
+    );
+
+    if (transactions.length === 0) {
+      return res.status(404).json({
+        success: false,
+        message: "Transaction not found",
+      });
+    }
+
+    // Update transaction
+    await db.query(
+      "UPDATE transactions SET type = ?, amount = ?, description = ?, category = ? WHERE id = ?",
+      [type, amount, description, category, transactionId]
+    );
+
+    res.json({
+      success: true,
+      message: "Transaction updated successfully",
+    });
+  } catch (error) {
+    console.error("Error updating transaction:", error);
+    res.status(500).json({
+      success: false,
+      message: "Error updating transaction",
+    });
+  }
+};
+
 // Delete transaction
 exports.deleteTransaction = async (req, res) => {
   try {
