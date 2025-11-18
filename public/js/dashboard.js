@@ -318,3 +318,8 @@ document.getElementById("type").addEventListener("change", populateCategories);
 // Initialize
 checkAuth();
 populateCategories();
+
+// Profile button
+document.getElementById("profileBtn").addEventListener("click", () => {
+  window.location.href = "/profile.html";
+});

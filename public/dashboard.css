@@ -61,6 +61,22 @@ body {
   color: var(--text);
 }
 
+.btn-profile {
+  padding: 0.6rem 1.5rem;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-profile:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+}
+
 .btn-signout {
   padding: 0.6rem 1.5rem;
   background: var(--danger);
@@ -367,6 +383,10 @@ body {
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
 }
 
+.modal-content.modal-large {
+  max-width: 600px;
+}
+
 .modal-content h3 {
   margin-bottom: 1rem;
   color: var(--text);
@@ -465,4 +485,27 @@ Notifications */
 
 .toast-info {
   background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+}
+
+/* Tr
+ansaction Actions */
+.transaction-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.btn-edit-transaction {
+  padding: 0.5rem 1rem;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+.btn-edit-transaction:hover {
+  background: var(--primary-dark);
+  transform: scale(1.05);
 }

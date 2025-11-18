@@ -151,3 +151,98 @@ exports.checkAuth = (req, res) => {
     res.json({ authenticated: false });
   }
 };
+
+// Update Profile
+exports.updateProfile = async (req, res) => {
+  try {
+    const userId = req.session.userId;
+    const { fullname, email, currentPassword, newPassword } = req.body;
+
+    // Validate input
+    if (!fullname || !email || !currentPassword) {
+      return res.status(400).json({
+        success: false,
+        message: "Full name, email, and current password are required",
+      });
+    }
+
+    // Get current user data
+    const [users] = await db.query(
+      "SELECT id, fullname, email, password FROM users WHERE id = ?",
+      [userId]
+    );
+
+    if (users.length === 0) {
+      return res.status(404).json({
+        success: false,
+        message: "User not found",
+      });
+    }
+
+    const user = users[0];
+
+    // Verify current password
+    const isValidPassword = await bcrypt.compare(
+      currentPassword,
+      user.password
+    );
+
+    if (!isValidPassword) {
+      return res.status(401).json({
+        success: false,
+        message: "Current password is incorrect",
+      });
+    }
+
+    // Check if email is already taken by another user
+    if (email !== user.email) {
+      const [existingUsers] = await db.query(
+        "SELECT id FROM users WHERE email = ? AND id != ?",
+        [email, userId]
+      );
+
+      if (existingUsers.length > 0) {
+        return res.status(400).json({
+          success: false,
+          message: "Email already in use by another account",
+        });
+      }
+    }
+
+    // Update profile
+    let updateQuery = "UPDATE users SET fullname = ?, email = ?";
+    let updateParams = [fullname, email];
+
+    // If new password provided, hash and update it
+    if (newPassword) {
+      const hashedPassword = await bcrypt.hash(newPassword, 10);
+      updateQuery += ", password = ?";
+      updateParams.push(hashedPassword);
+    }
+
+    updateQuery += " WHERE id = ?";
+    updateParams.push(userId);
+
+    await db.query(updateQuery, updateParams);
+
+    // Update session data
+    req.session.userName = fullname;
+    req.session.userEmail = email;
+
+    res.json({
+      success: true,
+      message: "Profile updated successfully",
+      user: {
+        id: userId,
+        fullname,
+        email,
+      },
+    });
+  } catch (error) {
+    console.error("Update profile error:", error);
+    res.status(500).json({
+      success: false,
+      message: "Server error during profile update",
+    });
+  }
+};

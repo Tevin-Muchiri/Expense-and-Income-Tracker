@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile - FinanceTracker</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <link rel="stylesheet" href="profile.css">
+</head>
+
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="logo">
+        <h1>💰 FinanceTracker</h1>
+      </div>
+      <div class="nav-right">
+        <span class="user-name" id="userName">Loading...</span>
+        <button class="btn-dashboard" id="dashboardBtn">Dashboard</button>
+        <button class="btn-signout" id="signoutBtn">Sign Out</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Profile Container -->
+  <div class="profile-container">
+    <div class="profile-card">
+      <div class="profile-header">
+        <div class="profile-avatar">
+          <span id="avatarInitials">U</span>
+        </div>
+        <h2 id="profileName">Loading...</h2>
+        <p id="profileEmail">Loading...</p>
+      </div>
+
+      <div class="profile-info">
+        <h3>Profile Information</h3>
+        <div class="info-grid">
+          <div class="info-item">
+            <label>Full Name</label>
+            <p id="displayName">-</p>
+          </div>
+          <div class="info-item">
+            <label>Email Address</label>
+            <p id="displayEmail">-</p>
+          </div>
+          <div class="info-item">
+            <label>Member Since</label>
+            <p id="displayDate">-</p>
+          </div>
+        </div>
+        <button class="btn-edit-profile" id="editProfileBtn">Edit Profile</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Profile Modal -->
+  <div class="modal" id="editProfileModal">
+    <div class="modal-content modal-large">
+      <h3>Edit Profile</h3>
+      <form id="editProfileForm" class="profile-form">
+        <div class="form-group">
+          <label for="editFullname">Full Name</label>
+          <input type="text" id="editFullname" name="fullname" placeholder="Enter your full name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="editEmail">Email Address</label>
+          <input type="email" id="editEmail" name="email" placeholder="Enter your email" required>
+        </div>
+
+        <div class="form-group">
+          <label for="currentPassword">Current Password (required to save changes)</label>
+          <div class="password-input-wrapper">
+            <input type="password" id="currentPassword" name="currentPassword" placeholder="Enter current password"
+              required>
+            <button type="button" class="toggle-password" onclick="togglePassword('currentPassword')">
+              <span class="eye-icon">👁️</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-divider"></div>
+
+        <h4>Change Password (Optional)</h4>
+        <p class="form-hint">Leave blank if you don't want to change your password</p>
+
+        <div class="form-group">
+          <label for="newPassword">New Password</label>
+          <div class="password-input-wrapper">
+            <input type="password" id="newPassword" name="newPassword" placeholder="Enter new password">
+            <button type="button" class="toggle-password" onclick="togglePassword('newPassword')">
+              <span class="eye-icon">👁️</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="confirmNewPassword">Confirm New Password</label>
+          <div class="password-input-wrapper">
+            <input type="password" id="confirmNewPassword" name="confirmNewPassword" placeholder="Confirm new password">
+            <button type="button" class="toggle-password" onclick="togglePassword('confirmNewPassword')">
+              <span class="eye-icon">👁️</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-cancel" id="cancelEditProfile">Cancel</button>
+          <button type="submit" class="btn-submit">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/toast.js"></script>
+  <script src="/js/profile.js"></script>
+</body>
+
+</html>

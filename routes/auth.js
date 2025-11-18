@@ -7,5 +7,6 @@ router.post("/signup", authController.signup);
 router.post("/signin", authController.signin);
 router.post("/signout", authController.signout);
 router.get("/check", authController.checkAuth);
+router.put("/profile", authController.updateProfile);
 
 module.exports = router;
