@@ -110,6 +110,40 @@ body {
   font-size: 0.95rem;
 }
 
+.password-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-input-wrapper input {
+  flex: 1;
+  padding-right: 3rem;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 0.8rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+  border-radius: 6px;
+}
+
+.toggle-password:hover {
+  background: var(--bg-light);
+}
+
+.eye-icon {
+  font-size: 1.2rem;
+  user-select: none;
+}
+
 .form-group input {
   padding: 0.9rem 1rem;
   border: 2px solid var(--border);
@@ -117,6 +151,7 @@ body {
   font-size: 1rem;
   transition: all 0.3s;
   font-family: inherit;
+  width: 100%;
 }
 
 .form-group input:focus {
