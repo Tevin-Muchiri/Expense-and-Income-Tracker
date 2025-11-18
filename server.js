@@ -30,9 +30,11 @@ app.use(express.static(path.join(__dirname, "public")));
 
 // Import routes
 const authRoutes = require("./routes/auth");
+const transactionRoutes = require("./routes/transactions");
 
 // API routes
 app.use("/api/auth", authRoutes);
+app.use("/api/transactions", transactionRoutes);
 
 // Serve landing page as default
 app.get("/", (req, res) => {
