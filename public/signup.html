@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up - FinanceTracker</title>
+  <link rel="stylesheet" href="auth.css">
+</head>
+
+<body>
+  <div class="auth-container">
+    <div class="auth-left">
+      <div class="auth-content">
+        <a href="landing.html" class="back-link">← Back to Home</a>
+        <div class="logo">
+          <h1>💰 FinanceTracker</h1>
+        </div>
+        <h2>Create Account</h2>
+        <p class="subtitle">Start your journey to better financial management</p>
+
+        <form class="auth-form" id="signupForm">
+          <div class="form-group">
+            <label for="fullname">Full Name</label>
+            <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" required>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="Enter your email" required>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Create a password" required>
+          </div>
+
+          <div class="form-group">
+            <label for="confirmPassword">Confirm Password</label>
+            <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm your password"
+              required>
+          </div>
+
+          <div class="form-options">
+            <label class="checkbox-label">
+              <input type="checkbox" name="terms" required>
+              <span>I agree to the <a href="#">Terms & Conditions</a></span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn-submit">Create Account</button>
+        </form>
+
+        <div class="auth-footer">
+          <p>Already have an account? <a href="signin.html">Sign In</a></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="auth-right">
+      <div class="gradient-bg">
+        <div class="gradient-blob blob-1"></div>
+        <div class="gradient-blob blob-2"></div>
+      </div>
+      <div class="right-content">
+        <h3>Join Thousands of Users</h3>
+        <div class="features-list">
+          <div class="feature-item">
+            <span class="icon">✓</span>
+            <span>Free to use forever</span>
+          </div>
+          <div class="feature-item">
+            <span class="icon">✓</span>
+            <span>No credit card required</span>
+          </div>
+          <div class="feature-item">
+            <span class="icon">✓</span>
+            <span>Setup in under 2 minutes</span>
+          </div>
+          <div class="feature-item">
+            <span class="icon">✓</span>
+            <span>Bank-level security</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>

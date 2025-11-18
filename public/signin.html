@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In - FinanceTracker</title>
+  <link rel="stylesheet" href="auth.css">
+</head>
+
+<body>
+  <div class="auth-container">
+    <div class="auth-left">
+      <div class="auth-content">
+        <a href="landing.html" class="back-link">← Back to Home</a>
+        <div class="logo">
+          <h1>💰 FinanceTracker</h1>
+        </div>
+        <h2>Welcome Back!</h2>
+        <p class="subtitle">Sign in to continue managing your finances</p>
+
+        <form class="auth-form" id="signinForm">
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="Enter your email" required>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Enter your password" required>
+          </div>
+
+          <div class="form-options">
+            <label class="checkbox-label">
+              <input type="checkbox" name="remember">
+              <span>Remember me</span>
+            </label>
+            <a href="#" class="forgot-link">Forgot Password?</a>
+          </div>
+
+          <button type="submit" class="btn-submit">Sign In</button>
+        </form>
+
+        <div class="auth-footer">
+          <p>Don't have an account? <a href="signup.html">Sign Up</a></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="auth-right">
+      <div class="gradient-bg">
+        <div class="gradient-blob blob-1"></div>
+        <div class="gradient-blob blob-2"></div>
+      </div>
+      <div class="right-content">
+        <h3>Track Your Finances with Ease</h3>
+        <div class="features-list">
+          <div class="feature-item">
+            <span class="icon">✓</span>
+            <span>Real-time balance tracking</span>
+          </div>
+          <div class="feature-item">
+            <span class="icon">✓</span>
+            <span>Categorized transactions</span>
+          </div>
+          <div class="feature-item">
+            <span class="icon">✓</span>
+            <span>Secure data storage</span>
+          </div>
+          <div class="feature-item">
+            <span class="icon">✓</span>
+            <span>Detailed financial insights</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>
