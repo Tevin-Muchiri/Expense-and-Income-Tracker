@@ -85,7 +85,7 @@ async function loadTransactions() {
 function displayTransactions(transactions) {
   const container = document.getElementById("transactionsList");
 
-  if (transactions.length === 0) {
+  if (!transactions || transactions.length === 0) {
     container.innerHTML =
       '<p class="no-transactions">No transactions yet. Add your first transaction above!</p>';
     return;
@@ -102,6 +102,7 @@ function displayTransactions(transactions) {
       const icon = transaction.type === "income" ? "💼" : "🛒";
       const amountClass = transaction.type === "income" ? "income" : "expense";
       const amountPrefix = transaction.type === "income" ? "+" : "-";
+      const amount = parseFloat(transaction.amount);
 
       return `
             <div class="transaction-item">
@@ -119,7 +120,7 @@ function displayTransactions(transactions) {
                     </div>
                 </div>
                 <div class="transaction-right">
-                    <span class="transaction-amount ${amountClass}">${amountPrefix}$${transaction.amount.toFixed(
+                    <span class="transaction-amount ${amountClass}">${amountPrefix}$${amount.toFixed(
         2
       )}</span>
                     <button class="btn-delete-transaction" onclick="showDeleteModal(${

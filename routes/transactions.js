@@ -7,9 +7,9 @@ const { requireAuth } = require("../middleware/auth");
 router.use(requireAuth);
 
 // Transaction routes
+router.get("/balance", transactionController.getBalance);
 router.get("/", transactionController.getAllTransactions);
 router.post("/", transactionController.createTransaction);
 router.delete("/:id", transactionController.deleteTransaction);
-router.get("/balance", transactionController.getBalance);
 
 module.exports = router;

@@ -4,11 +4,15 @@ const db = require("../config/db");
 exports.getAllTransactions = async (req, res) => {
   try {
     const userId = req.session.userId;
+    console.log("Fetching transactions for user ID:", userId);
 
     const [transactions] = await db.query(
       "SELECT * FROM transactions WHERE user_id = ? ORDER BY date DESC",
       [userId]
     );
+
+    console.log("Found transactions:", transactions.length);
+    console.log("Transactions:", transactions);
 
     res.json({
       success: true,
