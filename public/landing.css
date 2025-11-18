@@ -59,12 +59,31 @@ body {
   align-items: center;
 }
 
+.logo a {
+  text-decoration: none !important;
+  cursor: pointer;
+  display: inline-block;
+}
+
+.logo a:hover,
+.logo a:focus,
+.logo a:active,
+.logo a:visited {
+  text-decoration: none !important;
+}
+
 .logo h1 {
   font-size: 1.5rem;
   background: linear-gradient(135deg, var(--primary), var(--secondary));
-  -w ebkit-background-clip: text;
+  -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+  transition: transform 0.3s;
+  text-decoration: none !important;
+}
+
+.logo a:hover h1 {
+  transform: scale(1.05);
 }
 
 .nav {
