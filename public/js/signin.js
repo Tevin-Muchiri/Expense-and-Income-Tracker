@@ -20,7 +20,7 @@ document.getElementById("signinForm").addEventListener("submit", async (e) => {
   const password = document.getElementById("password").value;
 
   if (!email || !password) {
-    alert("Please enter both email and password");
+    showToast("Please enter both email and password", "error");
     return;
   }
 
@@ -36,13 +36,15 @@ document.getElementById("signinForm").addEventListener("submit", async (e) => {
     const data = await response.json();
 
     if (data.success) {
-      alert("Signed in successfully!");
-      window.location.href = "/index.html"; // Redirect to dashboard
+      showToast("Signed in successfully!", "success");
+      setTimeout(() => {
+        window.location.href = "/index.html"; // Redirect to dashboard
+      }, 1000);
     } else {
-      alert(data.message || "Sign in failed");
+      showToast(data.message || "Sign in failed", "error");
     }
   } catch (error) {
     console.error("Error:", error);
-    alert("An error occurred during sign in");
+    showToast("An error occurred during sign in", "error");
   }
 });

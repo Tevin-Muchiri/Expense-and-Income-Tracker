@@ -175,13 +175,13 @@ document
         // Reload dashboard
         await loadDashboard();
 
-        alert("Transaction added successfully!");
+        showToast("Transaction added successfully!", "success");
       } else {
-        alert(data.message || "Failed to add transaction");
+        showToast(data.message || "Failed to add transaction", "error");
       }
     } catch (error) {
       console.error("Error adding transaction:", error);
-      alert("An error occurred while adding transaction");
+      showToast("An error occurred while adding transaction", "error");
     }
   });
 
@@ -211,13 +211,13 @@ document.getElementById("confirmDelete").addEventListener("click", async () => {
     if (data.success) {
       hideDeleteModal();
       await loadDashboard();
-      alert("Transaction deleted successfully!");
+      showToast("Transaction deleted successfully!", "success");
     } else {
-      alert(data.message || "Failed to delete transaction");
+      showToast(data.message || "Failed to delete transaction", "error");
     }
   } catch (error) {
     console.error("Error deleting transaction:", error);
-    alert("An error occurred while deleting transaction");
+    showToast("An error occurred while deleting transaction", "error");
   }
 });
 

@@ -23,13 +23,13 @@ document.getElementById("signupForm").addEventListener("submit", async (e) => {
 
   // Validate passwords match
   if (password !== confirmPassword) {
-    alert("Passwords do not match!");
+    showToast("Passwords do not match!", "error");
     return;
   }
 
   // Validate password length
   if (password.length < 6) {
-    alert("Password must be at least 6 characters long");
+    showToast("Password must be at least 6 characters long", "error");
     return;
   }
 
@@ -45,13 +45,15 @@ document.getElementById("signupForm").addEventListener("submit", async (e) => {
     const data = await response.json();
 
     if (data.success) {
-      alert("Account created successfully!");
-      window.location.href = "/index.html"; // Redirect to dashboard
+      showToast("Account created successfully!", "success");
+      setTimeout(() => {
+        window.location.href = "/index.html"; // Redirect to dashboard
+      }, 1000);
     } else {
-      alert(data.message || "Signup failed");
+      showToast(data.message || "Signup failed", "error");
     }
   } catch (error) {
     console.error("Error:", error);
-    alert("An error occurred during signup");
+    showToast("An error occurred during signup", "error");
   }
 });
